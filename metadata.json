@@ -1,0 +1,6 @@
+{
+  "name": "Martin Wickramasinghe – Digital Literary Museum",
+  "description": "A bilingual English and Sinhala digital literary museum honoring the life, novels, philosophy, and cultural heritage of Sri Lankan author Martin Wickramasinghe (1890–1976).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

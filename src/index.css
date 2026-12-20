@@ -1,0 +1,553 @@
+@import "tailwindcss";
+
+@theme {
+  --color-vintage-brown: #795638;
+  --color-dark-brown: #4B3021;
+  --color-light-brown: #C5A46D;
+  --color-old-paper: #F3E6CF;
+  --color-pure-white: #FFFFFF;
+  --color-antique-gold: #D4AF37;
+  --color-ivory-soft: #FAF5EC;
+  --color-ink-espresso: #2B1B12;
+  --color-ink-muted: #5E4431;
+
+  --font-display: "Cormorant Garamond", "Noto Sans Sinhala", Georgia, serif;
+  --font-body: "Lora", "Noto Sans Sinhala", Georgia, serif;
+  --font-sinhala: "Noto Sans Sinhala", "Lora", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFFFFF;
+    color: #2B1B12;
+    font-family: "Lora", "Noto Sans Sinhala", Georgia, serif;
+  }
+
+  section[id] {
+    scroll-margin-top: 76px;
+  }
+
+  body.lang-si {
+    font-family: "Noto Sans Sinhala", "Lora", sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: "Cormorant Garamond", "Noto Sans Sinhala", Georgia, serif;
+    text-wrap: balance;
+  }
+
+  body.lang-si h1,
+  body.lang-si h2,
+  body.lang-si h3,
+  body.lang-si h4,
+  body.lang-si .font-editorial {
+    font-family: "Noto Sans Sinhala", "Cormorant Garamond", serif;
+    line-height: 1.35;
+  }
+}
+
+/* Warm Old Paper (#F3E6CF) texture with subtle vintage fiber grain */
+.paper-texture {
+  background-color: #F3E6CF;
+  background-image:
+    radial-gradient(rgba(75, 48, 33, 0.055) 1px, transparent 0),
+    radial-gradient(rgba(121, 86, 56, 0.035) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(243, 230, 207, 0.2) 50%, rgba(197, 164, 109, 0.14) 100%);
+  background-size: 26px 26px, 42px 42px, 100% 100%;
+  background-position: 0 0, 13px 13px, 0 0;
+}
+
+/* Clean White & Soft Ivory surface for balanced editorial reading rhythm */
+.ivory-texture {
+  background-color: #FFFFFF;
+  background-image:
+    radial-gradient(rgba(121, 86, 56, 0.03) 1px, transparent 0),
+    linear-gradient(180deg, #FFFFFF 0%, #FAF5EC 100%);
+  background-size: 30px 30px, 100% 100%;
+}
+
+/* Rich Dark Vintage Brown (#4B3021 / #795638) surface for heritage contrast wings */
+.vintage-brown-texture {
+  background-color: #4B3021;
+  background-image:
+    radial-gradient(rgba(212, 175, 55, 0.075) 1px, transparent 0),
+    linear-gradient(155deg, #4B3021 0%, #61412B 52%, #3D2619 100%);
+  background-size: 30px 30px, 100% 100%;
+}
+
+/* Decorative double hairline frame inspired by antique Sinhala book plates */
+.heritage-frame {
+  position: relative;
+  border: 1px solid rgba(212, 175, 55, 0.58);
+}
+
+.heritage-frame::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(197, 164, 109, 0.35);
+  pointer-events: none;
+}
+
+/* Antique Book Border for Hero & Archival Portrait Plates */
+.antique-book-frame {
+  position: relative;
+  border: 1px solid #795638;
+  box-shadow:
+    0 0 0 4px #F3E6CF,
+    0 0 0 5px rgba(212, 175, 55, 0.65),
+    0 24px 48px -20px rgba(75, 48, 33, 0.42);
+}
+
+.antique-book-frame::before,
+.antique-book-frame::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: #D4AF37;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.antique-book-frame::before {
+  top: -8px;
+  left: -8px;
+  border-top: 2px solid #D4AF37;
+  border-left: 2px solid #D4AF37;
+}
+
+.antique-book-frame::after {
+  bottom: -8px;
+  right: -8px;
+  border-bottom: 2px solid #D4AF37;
+  border-right: 2px solid #D4AF37;
+}
+
+.book-spine {
+  transform: rotateY(-90deg) translateZ(12px);
+  transform-origin: left center;
+}
+
+/* Editorial drop cap */
+.editorial-dropcap::first-letter {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  float: left;
+  font-size: 3.35rem;
+  line-height: 0.85;
+  padding-right: 0.55rem;
+  padding-top: 0.15rem;
+  color: #4B3021;
+  font-weight: 600;
+}
+
+body.lang-si .editorial-dropcap::first-letter {
+  float: none;
+  font-size: inherit;
+  line-height: inherit;
+  padding: 0;
+  color: inherit;
+  font-weight: inherit;
+}
+
+/* Slow cinematic background drift */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-0.8%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 30s ease-in-out infinite;
+}
+
+/* Vintage Book Opening Animation (Loading Curtain & Hero Frame) */
+@keyframes bookCoverLeft {
+  0% { transform: perspective(1400px) rotateY(0deg); }
+  100% { transform: perspective(1400px) rotateY(-112deg); }
+}
+
+@keyframes bookCoverRight {
+  0% { transform: perspective(1400px) rotateY(0deg); }
+  100% { transform: perspective(1400px) rotateY(112deg); }
+}
+
+@keyframes goldLightBurst {
+  0% { opacity: 0; transform: scale(0.55); }
+  40% { opacity: 0.92; transform: scale(1.05); }
+  100% { opacity: 0; transform: scale(1.55); }
+}
+
+.animate-book-left {
+  transform-origin: left center;
+  animation: bookCoverLeft 920ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-book-right {
+  transform-origin: right center;
+  animation: bookCoverRight 920ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-gold-burst {
+  animation: goldLightBurst 980ms ease-out forwards;
+}
+
+/* Golden Ambient Shimmer on Vintage Portrait Frame (compositor-friendly opacity) */
+@keyframes vintageFrameGlow {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.antique-frame-animated {
+  position: relative;
+}
+
+.animate-frame-glow {
+  animation: vintageFrameGlow 5.5s ease-in-out infinite;
+  will-change: opacity;
+}
+
+/* Slow cinematic zoom for authentic portrait (preserves original face/tones) */
+@keyframes portraitCinematicZoom {
+  0% { transform: scale(1.0); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1.0); }
+}
+
+.animate-portrait-zoom {
+  animation: portraitCinematicZoom 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Cinematic portrait frame reveal */
+@keyframes portraitReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-portrait-reveal {
+  animation: portraitReveal 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Lightweight CSS floating golden glowing particles (compositor-only) */
+@keyframes goldenDustFloat {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.78;
+  }
+  75% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(14px, -90px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.animate-gold-dust {
+  animation: goldenDustFloat var(--dust-dur, 9s) ease-in-out var(--dust-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+/* Floating vintage cloth-bound books flanking hero portrait */
+@keyframes floatVintageBookA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(-4deg);
+  }
+}
+
+@keyframes floatVintageBookB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(5deg);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(7deg);
+  }
+}
+
+.animate-float-book-a {
+  animation: floatVintageBookA 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-book-b {
+  animation: floatVintageBookB 7.8s ease-in-out 0.6s infinite;
+  will-change: transform;
+}
+
+/* Subtle golden shimmer gliding along ornamental border lines */
+@keyframes borderGlintSweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.animate-border-glint {
+  animation: borderGlintSweep 7.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Page-turn reveal animation for modal / book detail */
+@keyframes folioOpen {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-folio-open {
+  animation: folioOpen 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Interactive book-opening perspective flip for Book Detail Modal */
+@keyframes bookModalTurn {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) rotateY(-10deg) translateY(14px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg) translateY(0) scale(1);
+  }
+}
+
+.animate-book-modal-turn {
+  transform-origin: left center;
+  animation: bookModalTurn 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Golden Border Glow & Gentle Float on 3D Book Cards */
+.book-stage {
+  perspective: 1100px;
+}
+
+.book-object {
+  transform-style: preserve-3d;
+  transition: transform 440ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 440ms cubic-bezier(0.16, 1, 0.3, 1), border-color 320ms ease;
+  will-change: transform;
+}
+
+.book-stage:hover .book-object {
+  transform: rotateY(-15deg) rotateX(3deg) translateY(-7px);
+  border-color: #D4AF37;
+  box-shadow:
+    14px 24px 36px -14px rgba(43, 27, 18, 0.55),
+    0 0 22px -4px rgba(212, 175, 55, 0.35);
+}
+
+/* Golden underline sweep for navigation links */
+.nav-gold-link {
+  position: relative;
+}
+
+.nav-gold-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background: linear-gradient(90deg, #C5A46D, #D4AF37, #C5A46D);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-gold-link:hover::after,
+.nav-gold-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Staggered hero text entrance */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-stagger {
+  opacity: 0;
+  animation: heroRise 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Language switch subtle crossfade */
+@keyframes langFade {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+.animate-lang-fade {
+  animation: langFade 260ms ease-out;
+}
+
+/* Museum overhead warm spotlight sheen */
+.museum-spotlight {
+  position: relative;
+}
+
+.museum-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 45% at 50% 0%, rgba(212, 175, 55, 0.14), transparent 72%);
+  pointer-events: none;
+}
+
+/* Animated golden decorative line across footer top */
+@keyframes footerLineSweep {
+  0% { transform: scaleX(0); opacity: 0.2; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+
+.animate-footer-line {
+  transform-origin: center;
+  animation: footerLineSweep 1100ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Smooth accordion expansion using CSS grid rows */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 340ms cubic-bezier(0.16, 1, 0.3, 1), opacity 260ms ease;
+  opacity: 0;
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-panel > div {
+  overflow: hidden;
+}
+
+/* Soft antique image entrance */
+@keyframes sepiaSettle {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+    filter: sepia(0.28) contrast(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: sepia(0.06) contrast(1.02);
+  }
+}
+
+.animate-sepia-settle {
+  animation: sepiaSettle 950ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Smooth mobile drawer reveal */
+@keyframes drawerSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-drawer-slide {
+  animation: drawerSlide 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Accessible reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ken-burns,
+  .animate-folio-open,
+  .animate-book-left,
+  .animate-book-right,
+  .animate-gold-burst,
+  .animate-antique-book-reveal,
+  .animate-portrait-reveal,
+  .animate-gold-dust,
+  .animate-float-book-a,
+  .animate-float-book-b,
+  .animate-border-glint,
+  .antique-frame-animated,
+  .animate-frame-glow,
+  .animate-portrait-zoom,
+  .animate-book-modal-turn,
+  .animate-lang-fade,
+  .animate-footer-line,
+  .animate-sepia-settle,
+  .animate-drawer-slide,
+  .hero-stagger {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .animate-gold-dust {
+    display: none !important;
+  }
+  .book-object,
+  .book-stage:hover .book-object,
+  .nav-gold-link::after,
+  .accordion-panel {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Custom discreet scrollbar */
+.museum-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.museum-scroll::-webkit-scrollbar-track {
+  background: rgba(197, 164, 109, 0.16);
+}
+.museum-scroll::-webkit-scrollbar-thumb {
+  background: rgba(121, 86, 56, 0.55);
+  border-radius: 3px;
+}
